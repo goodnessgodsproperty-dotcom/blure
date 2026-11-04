@@ -1,0 +1,23 @@
+name: Unzip Project Files
+on:
+  workflow_dispatch: # This adds a manual button to run it
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Unzip File
+        run: |
+          unzip -o *.zip -d extracted_project
+          rm *.zip
+          
+      - name: Commit Extracted Folders
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@://github.com"
+          git add .
+          git commit -m "Automatically extracted project structure"
+          git push
