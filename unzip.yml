@@ -1,23 +1,33 @@
-name: Unzip Project Files
+name: Unzip Blure Project
 on:
-  workflow_dispatch: # This adds a manual button to run it
+  workflow_dispatch:
 
 jobs:
-  extract:
+  unpack:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Unzip File
+      - name: Extract Project Files
         run: |
-          unzip -o *.zip -d extracted_project
-          rm *.zip
+          # 1. Unzip your specific file into a temporary space
+          unzip -o blure-android-github-project.zip -d temp_folder
           
-      - name: Commit Extracted Folders
+          # 2. Delete the original zip to clear space
+          rm blure-android-github-project.zip
+          
+          # 3. Move everything out to the main directory (including hidden files)
+          cp -r temp_folder/. .
+          rm -rf temp_folder
+          
+          # 4. Remove this script so it doesn't clutter your project
+          rm unzip.yml
+
+      - name: Save Unzipped Structure to GitHub
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@://github.com"
-          git add .
-          git commit -m "Automatically extracted project structure"
-          git push
+          git add -A
+          git commit -m "Cloud Extracted: Applied latest blure project files"
+          git push origin HEAD
