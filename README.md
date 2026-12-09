@@ -1,10 +1,2 @@
-# blure Android Offline IDE
-
-This repository packages the blure JavaScript IDE as an Android WebView app. No PHP execution or internet permission is included.
-
-## Build from GitHub
-Upload all project files preserving the folder structure, including `.github/workflows/build-apk.yml`, then open **Actions → Build blure Android APK**. Every push to `main` triggers a debug build. Download the **blure-debug-apk** artifact after the build completes.
-
-This is a prototype. APK build and device functionality have not yet been verified. Debug APKs are for testing and are not suitable for public releases. Local project storage is WebView storage; export projects for backup.
-
-Gradle wrapper is not included; the GitHub runner uses its installed Gradle. If Gradle/AGP compatibility fails, pin a compatible Gradle version in the workflow.
+# Blure distribution preview
+Create a public GitHub repository with default branch main. Upload bootstrap.sh, manager.sh, install.sh and releases.json to its root. Create release tag v0.3.1 and attach blure-0.3.1.zip (do not rename). Then download install.sh from your repository, inspect it, and run bash install.sh OWNER/REPO. Requires existing Node.js, curl, unzip, bash and sha256sum. The launcher retains the existing legacy installation and delegates normal language commands. Managed rollback requires two managed installs. Uninstall deactivates runtime, retaining cached versions and storage. Checksums protect against corruption, not compromise of the publisher account. No signed releases. Preview runtime inherits v0.3.0 limitations. Offline legacy upgrade command is not supported in managed payloads. No live GitHub or Android tests yet.

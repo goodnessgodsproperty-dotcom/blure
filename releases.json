@@ -1,0 +1,9 @@
+{
+  "stable": "0.3.1",
+  "preview": "0.3.1",
+  "versions": {
+    "0.3.1": {
+      "sha256": "a2f99f5fff5c17fb819decedbfd8a5f09ea2cf41a0fd70da6db8603860ee2eaa"
+    }
+  }
+}
